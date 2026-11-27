@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Ontology × local Kumo Engine · prototype mockup</title>
+<meta name="description" content="Prototype mockup: Auto Ontology's chat answering predictive CRM questions with a Kumo Engine model trained locally. Synthetic data only.">
+<link rel="canonical" href="https://kumo.nabil-takiyuddin.dev/">
+<meta property="og:title" content="Auto Ontology × local Kumo Engine · prototype mockup">
+<meta property="og:description" content="Predictive CRM answers from a model trained on this machine. Synthetic data, honest scores.">
+<meta property="og:url" content="https://kumo.nabil-takiyuddin.dev/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="banner">
+<div class="banner-inner">
+<p style="margin:0"><strong>Prototype mockup</strong> · synthetic data · predictions computed locally with Kumo Engine · <a href="https://nabil-takiyuddin.dev/articles/auto-ontology-marketing-crm">Read the article</a></p>
+<nav aria-label="Mockup screens">
+<ul class="screens">
+<li><a href="/" aria-current="page">1 · Answer</a></li>
+<li><a href="/training">2 · Training</a></li>
+<li><a href="/settings">3 · Settings</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<div class="app">
+
+<nav class="side" aria-label="Conversations">
+<div class="brand"><div class="brand-mark" aria-hidden="true">AO</div><span class="brand-name">Auto Ontology</span></div>
+<button type="button" class="btn-new">+ New chat</button>
+<div class="side-label">Today</div>
+<div class="side-links">
+<a href="/" aria-current="page">New leads likely to convert</a>
+<a href="/training">Open deals likely to win</a>
+<a href="/settings">Prediction settings</a>
+</div>
+<div class="side-status">
+<b>Predictions: local Kumo Engine</b>
+<span>Runs on this machine. 2 models cached.</span>
+</div>
+</nav>
+
+<main class="main">
+<div class="topbar">
+<h1>New leads likely to convert</h1>
+<div class="pills">
+<span class="pill">Source: showcase CRM (synthetic)</span>
+<span class="pill ok">Kumo Engine · local</span>
+</div>
+</div>
+
+<div class="content">
+
+<div class="ask-bubble">Which people added in the last 30 days are most likely to get a deal in the next 60 days?</div>
+
+<article class="card">
+<p>I scored the <strong>198 people</strong> added in the last 30 days with a model trained on your CRM history. The top of the list is mostly <strong>referral</strong> and <strong>Google CPC</strong> leads, at about a 1-in-5 chance of a deal within 60 days. Most people sit near the 10% base rate.</p>
+<div class="pql">
+<div class="pql-head"><span>PQL</span><button type="button" data-copy>Copy</button></div>
+<pre>PREDICT COUNT(deals.*, 0, 60, days) &gt; 0
+FOR EACH persons.id</pre>
+</div>
+<div class="tags">
+<span class="tag">Trained locally just now · 97.5 s on CPU</span>
+<span class="tag">As of 2025-12-31</span>
+<span class="tag ok">Data stayed on this machine</span>
+</div>
+<div class="note">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+<p>How far to trust this: Kumo's own back-test says AUROC 0.97, but that includes easy cases. On a fair point-in-time test it did no better than a per-channel conversion rate (AUROC 0.52 to 0.58).</p>
+</div>
+</article>
+
+<section class="card" aria-labelledby="results-title">
+<div class="card-head">
+<h2 id="results-title">Query results · top 8 of 198</h2>
+<button type="button" class="btn sm">Export CSV</button>
+</div>
+<div class="table-wrap">
+<table style="min-width: 560px">
+<thead>
+<tr>
+<th scope="col">Person id</th>
+<th scope="col">Channel</th>
+<th scope="col">Country</th>
+<th scope="col" style="width: 40%">Chance of a deal in 60 days</th>
+</tr>
+</thead>
+<tbody>
+<tr><td class="mono">4152</td><td>referral</td><td>UK</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 93%"></div></div><span class="prob-val">23.2%</span></div></td></tr>
+<tr><td class="mono">4238</td><td>google / cpc</td><td>Canada</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 92%"></div></div><span class="prob-val">23.0%</span></div></td></tr>
+<tr><td class="mono">4253</td><td>google / cpc</td><td>Canada</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 87%"></div></div><span class="prob-val">21.8%</span></div></td></tr>
+<tr><td class="mono">4266</td><td>referral</td><td>Canada</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 85%"></div></div><span class="prob-val">21.3%</span></div></td></tr>
+<tr><td class="mono">4110</td><td>organic / google</td><td>USA</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 80%"></div></div><span class="prob-val">19.9%</span></div></td></tr>
+<tr><td class="mono">4284</td><td>organic / google</td><td>UK</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 78%"></div></div><span class="prob-val">19.4%</span></div></td></tr>
+<tr><td class="mono">4124</td><td>organic / google</td><td>Canada</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 73%"></div></div><span class="prob-val">18.3%</span></div></td></tr>
+<tr><td class="mono">4236</td><td>organic / google</td><td>USA</td><td><div class="prob"><div class="prob-track" aria-hidden="true"><div class="prob-fill" style="width: 72%"></div></div><span class="prob-val">18.1%</span></div></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+</div>
+
+<div class="composer">
+<label for="ask" class="sr-only">Ask a question (disabled in this mockup)</label>
+<div class="composer-box">
+<input id="ask" type="text" readonly placeholder="Ask about your data, or what will happen next…">
+<button type="button" aria-label="Send (disabled in this mockup)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+</div>
+</div>
+
+<div class="about">
+<p>About this mockup: Kumo Engine 1.0.1 ran fully on a laptop (WSL2, CPU) against a seeded synthetic CRM. A new question trains in about 60 to 100 s; a repeat answers in about 2 s. The numbers on these screens are precomputed results from that run, so nothing here calls a model. On a fair point-in-time test Kumo did not beat a per-channel conversion rate, which is expected: the synthetic labels depend only on the channel.</p>
+</div>
+</main>
+</div>
+
+<script src="/copy.js" defer></script>
+</body>
+</html>

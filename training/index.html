@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training a model locally · Auto Ontology × Kumo Engine mockup</title>
+<meta name="description" content="Prototype mockup: the first time a predictive question is asked, Auto Ontology trains a Kumo Engine model on this machine. Synthetic data only.">
+<link rel="canonical" href="https://kumo.nabil-takiyuddin.dev/training">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="banner">
+<div class="banner-inner">
+<p style="margin:0"><strong>Prototype mockup</strong> · synthetic data · predictions computed locally with Kumo Engine · <a href="https://nabil-takiyuddin.dev/articles/auto-ontology-marketing-crm">Read the article</a></p>
+<nav aria-label="Mockup screens">
+<ul class="screens">
+<li><a href="/">1 · Answer</a></li>
+<li><a href="/training" aria-current="page">2 · Training</a></li>
+<li><a href="/settings">3 · Settings</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<div class="app">
+
+<nav class="side" aria-label="Conversations">
+<div class="brand"><div class="brand-mark" aria-hidden="true">AO</div><span class="brand-name">Auto Ontology</span></div>
+<button type="button" class="btn-new">+ New chat</button>
+<div class="side-label">Today</div>
+<div class="side-links">
+<a href="/training" aria-current="page">Open deals likely to win</a>
+<a href="/">New leads likely to convert</a>
+<a href="/settings">Prediction settings</a>
+</div>
+<div class="side-status">
+<b>Predictions: local Kumo Engine</b>
+<span>Runs on this machine. Training 1 model.</span>
+</div>
+</nav>
+
+<main class="main">
+<div class="topbar">
+<h1>Open deals likely to win</h1>
+<div class="pills">
+<span class="pill">Source: showcase CRM (synthetic)</span>
+<span class="pill ok">Kumo Engine · local</span>
+</div>
+</div>
+
+<div class="content">
+
+<div class="ask-bubble">Which open deals are most likely to be won in the next 120 days?</div>
+
+<article class="card" style="gap: 16px">
+<p>This is a new kind of question, so I'm training a prediction model on your CRM history first. It runs on this machine and takes about a minute; the next time anyone asks this, the answer comes back in about 2 seconds.</p>
+
+<ol class="steps">
+<li><span class="dot done" aria-hidden="true">✓</span><div class="step-text"><b>Wrote the predictive query</b><span>From your question, against the CRM graph: people, leads, deals, deal outcomes.</span></div></li>
+<li><span class="dot done" aria-hidden="true">✓</span><div class="step-text"><b>Checked the query</b><span>Valid binary prediction: will each open deal be won within 120 days?</span></div></li>
+<li><span class="dot done" aria-hidden="true">✓</span><div class="step-text"><b>Built training examples from history</b><span>Past deals at past points in time, so the model only sees what was known then.</span></div></li>
+<li class="current" aria-current="step"><span class="dot now" aria-hidden="true">4</span><div class="step-text"><b>Training a model on this machine</b><span>First time for this question: about 1 minute on CPU (measured 60 s).</span></div></li>
+<li><span class="dot todo" aria-hidden="true">5</span><div class="step-text"><b>Scoring the 193 open deals</b><span>About 2 seconds once the model is ready.</span></div></li>
+</ol>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div class="progress-meta"><span>Training model (epoch 4 of about 8)</span><span>about 33 s left</span></div>
+<div class="progress-track" role="progressbar" aria-label="Model training progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45"><div class="progress-fill"></div></div>
+</div>
+
+<div class="pql">
+<div class="pql-head"><span>PQL</span><button type="button" data-copy>Copy</button></div>
+<pre>PREDICT COUNT(deal_events.* WHERE deal_events.outcome = 'won', 0, 120, days) &gt; 0
+FOR EACH deals.id</pre>
+</div>
+
+<div class="row">
+<button type="button" class="btn">Cancel</button>
+<span class="hint">Your data is not sent anywhere while this runs.</span>
+</div>
+</article>
+
+</div>
+
+<div class="composer">
+<label for="ask" class="sr-only">Ask a question (disabled in this mockup)</label>
+<div class="composer-box">
+<input id="ask" type="text" readonly placeholder="Ask about your data, or what will happen next…">
+<button type="button" aria-label="Send (disabled in this mockup)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+</div>
+</div>
+
+<div class="about">
+<p>This screen shows the first time a question is asked. Kumo Engine trains a model for it on the local machine (about 60 s on CPU for this question), caches it, and scores the open deals. Later asks reuse the cached model and answer in about 2 s. The progress shown is a still frame, not a live run.</p>
+</div>
+</main>
+</div>
+
+<script src="/copy.js" defer></script>
+</body>
+</html>

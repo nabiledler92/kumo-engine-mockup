@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction settings · Auto Ontology × Kumo Engine mockup</title>
+<meta name="description" content="Prototype mockup: choose between hosted KumoRFM (data leaves the machine) and a local Kumo Engine (data stays). Synthetic data only.">
+<link rel="canonical" href="https://kumo.nabil-takiyuddin.dev/settings">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="banner">
+<div class="banner-inner">
+<p style="margin:0"><strong>Prototype mockup</strong> · synthetic data · predictions computed locally with Kumo Engine · <a href="https://nabil-takiyuddin.dev/articles/auto-ontology-marketing-crm">Read the article</a></p>
+<nav aria-label="Mockup screens">
+<ul class="screens">
+<li><a href="/">1 · Answer</a></li>
+<li><a href="/training">2 · Training</a></li>
+<li><a href="/settings" aria-current="page">3 · Settings</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<div class="app">
+
+<nav class="side" aria-label="Settings">
+<div class="brand"><div class="brand-mark" aria-hidden="true">AO</div><span class="brand-name">Auto Ontology</span></div>
+<div class="side-label">Settings</div>
+<div class="side-links">
+<a href="#" aria-disabled="true">Data sources</a>
+<a href="#" aria-disabled="true">Semantic layer</a>
+<a href="/settings" aria-current="page">Predictions</a>
+<a href="#" aria-disabled="true">API tokens</a>
+</div>
+<div class="side-links" style="margin-top: auto">
+<a href="/">← Back to chat</a>
+</div>
+</nav>
+
+<main class="main">
+<div class="topbar">
+<h1>Predictions</h1>
+</div>
+
+<form class="content" style="gap: 24px" onsubmit="return false">
+
+<fieldset>
+<legend>Where predictive questions are answered</legend>
+<div class="choices">
+<label class="choice" for="b-rfm">
+<input id="b-rfm" type="radio" name="backend" value="rfm">
+<span class="choice-text">
+<b>Hosted KumoRFM</b>
+<span>Pretrained model; answers in seconds. The tables a question needs are uploaded to the KumoRFM service.</span>
+<span class="warn">Data leaves this machine</span>
+</span>
+</label>
+<label class="choice" for="b-local">
+<input id="b-local" type="radio" name="backend" value="local" checked>
+<span class="choice-text">
+<b>Local Kumo Engine</b>
+<span>Trains a model on your own history for each new question (about 1 to 2 minutes the first time, then about 2 seconds).</span>
+<span class="safe">Data stays on this machine</span>
+</span>
+</label>
+</div>
+</fieldset>
+
+<section class="card" style="gap: 16px">
+<h2>Kumo Engine service</h2>
+<div class="row" style="gap: 12px; align-items: flex-end">
+<div class="field">
+<label for="svc-url">Service URL (KUMO_ENGINE_URL)</label>
+<input id="svc-url" type="text" value="http://127.0.0.1:8765" readonly>
+</div>
+<button type="button" class="btn">Test connection</button>
+</div>
+<div class="status-ok"><i aria-hidden="true"></i><span>Connected. Graph: persons, leads, deals, deal_events. Data up to 2025-12-31.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="field-label">Columns kept out of the model (they reveal the outcome)</span>
+<div class="tags">
+<span class="chip-bad">deals.status</span>
+<span class="chip-bad">deals.won_time</span>
+<span class="chip-bad">deals.lost_time</span>
+<span class="chip-bad">deals.stage_id</span>
+</div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="models-title" style="gap: 12px">
+<h2 id="models-title">Trained models</h2>
+<div class="table-wrap">
+<table style="min-width: 720px">
+<thead>
+<tr>
+<th scope="col">Question type</th>
+<th scope="col">PQL</th>
+<th scope="col">Training time</th>
+<th scope="col">Fair test AUROC</th>
+<th scope="col"><span class="sr-only">Actions</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="font-weight: 500">New lead gets a deal (60 days)</td>
+<td class="mono" style="font-size: 12px; color: var(--ink-2); max-width: 360px">PREDICT COUNT(deals.*, 0, 60, days) &gt; 0 FOR EACH persons.id</td>
+<td style="font-variant-numeric: tabular-nums">97.5 s</td>
+<td>0.52 to 0.58</td>
+<td style="text-align: right"><button type="button" class="btn sm">Retrain</button></td>
+</tr>
+<tr>
+<td style="font-weight: 500">Open deal is won (120 days)</td>
+<td class="mono" style="font-size: 12px; color: var(--ink-2); max-width: 360px">PREDICT COUNT(deal_events.* WHERE deal_events.outcome = 'won', 0, 120, days) &gt; 0 FOR EACH deals.id</td>
+<td style="font-variant-numeric: tabular-nums">59.9 s</td>
+<td>about 0.5</td>
+<td style="text-align: right"><button type="button" class="btn sm">Retrain</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="small">Fair test = scored at the moment each lead or deal was created, against a per-channel rate (0.59 for leads, 0.54 for deals). Kumo's built-in back-test reports 0.97 and 0.93 because it includes easy cases.</p>
+</section>
+
+<div class="actions">
+<button type="button" class="btn lg">Cancel</button>
+<button type="submit" class="btn lg primary">Save</button>
+</div>
+
+</form>
+
+<div class="about">
+<p>The admin choice behind the other two screens: send tables to the hosted KumoRFM service, or keep everything on the machine with a local Kumo Engine sidecar. In the prototype, Auto Ontology talks to that sidecar through a drop-in for its <span class="mono">KumoModel</span>; its own code was not changed.</p>
+</div>
+</main>
+</div>
+
+</body>
+</html>
