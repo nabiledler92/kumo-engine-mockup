@@ -35,3 +35,9 @@ Settings → Domains. The domain's DNS is on Vercel, so it connects without a ma
 `sitemap.xml` lists the three pages and `robots.txt` points to it. When a page's content changes, bump its `<lastmod>`.
 The IndexNow key file is the `.txt` at the repo root; after a deploy, resubmit changed pages to
 `https://api.indexnow.org/indexnow` with host `kumo.nabil-takiyuddin.dev` and that key.
+
+## Analytics
+
+Every page loads Vercel Web Analytics (`/_vercel/insights/script.js`, enabled on the Vercel project) and Google Tag
+Manager container `GTM-MKG27HR8`, the same container as nabil-takiyuddin.dev, so GA4 page views for this host land in
+the portfolio's GA4 property. Filter by hostname `kumo.nabil-takiyuddin.dev` to see this site on its own.
