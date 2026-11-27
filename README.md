@@ -41,3 +41,6 @@ The IndexNow key file is the `.txt` at the repo root; after a deploy, resubmit c
 Every page loads Vercel Web Analytics (`/_vercel/insights/script.js`, enabled on the Vercel project) and Google Tag
 Manager container `GTM-MKG27HR8`, the same container as nabil-takiyuddin.dev, so GA4 page views for this host land in
 the portfolio's GA4 property. Filter by hostname `kumo.nabil-takiyuddin.dev` to see this site on its own.
+
+Vercel Speed Insights (free tier, `/_vercel/speed-insights/script.js`) also runs on every page and reports Core Web
+Vitals from real visits in the project's Speed Insights tab.
