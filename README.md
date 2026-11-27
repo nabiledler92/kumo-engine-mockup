@@ -29,3 +29,9 @@ npx serve .
 A Vercel project with no framework preset and no build command; the output directory is the repo root.
 `vercel.json` turns on clean URLs and a few security headers. Add `kumo.nabil-takiyuddin.dev` under the project's
 Settings → Domains. The domain's DNS is on Vercel, so it connects without a manual record.
+
+## Search engines
+
+`sitemap.xml` lists the three pages and `robots.txt` points to it. When a page's content changes, bump its `<lastmod>`.
+The IndexNow key file is the `.txt` at the repo root; after a deploy, resubmit changed pages to
+`https://api.indexnow.org/indexnow` with host `kumo.nabil-takiyuddin.dev` and that key.
